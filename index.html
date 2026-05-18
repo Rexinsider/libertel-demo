@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Libertel Hotels Paris | 3-Star Hotels in Central Paris</title>
+  <meta name="description" content="Libertel offers 5 ideally located 3-star hotels in Paris: Austerlitz Jardin des Plantes, Canal Saint-Martin, Gare de l'Est, Gare du Nord, Montmartre Opéra. Best price guaranteed.">
+  <meta name="keywords" content="Libertel, Paris hotels, Gare d'Austerlitz, Canal Saint-Martin, Gare de l'Est, Gare du Nord, Montmartre, day use hotel Paris">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Libertel Hotels Paris | 5 Hotels in Central Paris">
+  <meta property="og:description" content="3-star hotels near major train stations and attractions. Best price guaranteed when booking directly.">
+  <meta property="og:type" content="website">
+  
+  <link rel="shortcut icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+  <style>
+    /* ---------- VARIABLES ---------- */
+    :root {
+      --navy: #1B2F44;
+      --navy-light: #2C4A6E;
+      --gold: #C8A45D;
+      --gold-light: #DDBE8C;
+      --gold-dark: #A88848;
+      --cream: #F8F6F2;
+      --cream-dark: #EBE4D5;
+      --charcoal: #2A2A2A;
+      --off-white: #FDFCFA;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.12);
+      --border-light: 1px solid rgba(27, 47, 68, 0.1);
+      --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--off-white);
+      color: var(--charcoal);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- NAVIGATION ---------- */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(248, 246, 242, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(27, 47, 68, 0.08);
+      padding: 16px 0;
+      transition: all 0.3s ease;
+    }
+
+    .navbar.scrolled { padding: 10px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 24px;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: var(--navy);
+      letter-spacing: 1px;
+    }
+
+    .logo-tagline {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--gold-dark);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .nav-menu li a {
+      text-decoration: none;
+      color: var(--charcoal);
+      font-weight: 500;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+      padding-bottom: 6px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-menu li a:hover,
+    .nav-menu li a.active {
+      color: var(--navy);
+      border-bottom-color: var(--gold);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .call-link {
+      background: var(--navy);
+      color: white !important;
+      padding: 10px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .call-link:hover { background: var(--navy-light); }
+
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--navy);
+      background: none;
+      border: none;
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 80%;
+      max-width: 350px;
+      height: 100vh;
+      background: var(--cream);
+      box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+      z-index: 1001;
+      padding: 80px 30px;
+      transition: right 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .mobile-menu.active { right: 0; }
+    .mobile-menu .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--navy);
+      background: none;
+      border: none;
+    }
+
+    /* ---------- HERO SECTION ---------- */
+    .hero {
+      min-height: 90vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #1B2F44 0%, #0F1E2E 100%);
+      color: white;
+      padding: 120px 0 80px;
+    }
+
+    .hero h1 {
+      font-size: 3.8rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero-sub {
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+      opacity: 0.9;
+      max-width: 600px;
+    }
+
+    /* Search Card */
+    .search-card {
+      background: white;
+      padding: 28px 32px;
+      border-radius: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      margin-top: 20px;
+    }
+
+    .date-box { flex: 1; min-width: 140px; }
+    .date-box label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--navy);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .date-display {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      border-bottom: 2px solid var(--gold-light);
+      padding: 8px 0;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .date-display input[type="date"] {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .guest-selector {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--charcoal);
+      font-size: 0.95rem;
+    }
+
+    .guest-selector select {
+      border: none;
+      background: transparent;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .check-btn {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .check-btn:hover {
+      background: var(--gold-dark);
+      transform: translateY(-2px);
+    }
+
+    /* ---------- SECTION STYLES ---------- */
+    section { padding: 80px 0; }
+    .section-title {
+      font-size: 2.8rem;
+      color: var(--navy);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .title-underline {
+      width: 80px;
+      height: 3px;
+      background: var(--gold);
+      margin: 0 auto 48px;
+    }
+    .bg-cream { background: var(--cream); }
+
+    /* Hotels Grid */
+    .hotels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      margin-top: 20px;
+    }
+
+    .hotel-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border: 1px solid rgba(27,47,68,0.08);
+    }
+
+    .hotel-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .hotel-img {
+      height: 240px;
+      background-size: cover;
+      background-position: center;
+      background-color: var(--cream-dark);
+      position: relative;
+    }
+
+    .room-view-badge {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+    }
+
+    .hotel-details { padding: 24px; }
+    .hotel-details h3 { font-size: 1.5rem; margin-bottom: 8px; color: var(--navy); }
+    .hotel-address { font-size: 0.85rem; color: #666; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+    .price-from {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 16px 0;
+    }
+    .price-from span { font-size: 0.9rem; font-weight: 400; color: #666; }
+
+    .book-now-btn {
+      background: transparent;
+      border: 2px solid var(--gold);
+      color: var(--navy);
+      padding: 10px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 100%;
+      margin-top: 16px;
+    }
+
+    .book-now-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* Day Use Section */
+    .dayuse-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin: 40px 0;
+    }
+
+    .dayuse-card {
+      background: white;
+      padding: 24px;
+      border-radius: 20px;
+      text-align: center;
+      border-top: 4px solid var(--gold);
+      box-shadow: var(--shadow);
+    }
+
+    .dayuse-card h4 { font-size: 1.3rem; margin-bottom: 8px; }
+    .dayuse-time { font-size: 1rem; color: var(--gold-dark); font-weight: 600; margin: 12px 0; }
+    .dayuse-price { font-size: 1.8rem; font-weight: 700; color: var(--navy); }
+
+    /* Advantages / Benefits */
+    .advantages-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin: 50px 0;
+    }
+
+    .advantage-card {
+      text-align: center;
+      padding: 24px;
+    }
+    .advantage-card i { font-size: 2.5rem; color: var(--gold); margin-bottom: 16px; }
+    .advantage-card h4 { margin-bottom: 8px; }
+
+    /* Meeting Rooms */
+    .meeting-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .meeting-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .meeting-card .content { padding: 24px; }
+    .meeting-card h3 { font-size: 1.6rem; color: var(--navy); }
+    .meeting-features { margin: 16px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .feature-tag {
+      background: var(--cream-dark);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+    }
+
+    /* Testimonials */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .testimonial {
+      background: white;
+      padding: 32px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--gold);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: var(--cream);
+      padding: 60px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 40px;
+    }
+
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a { color: var(--cream-dark); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    .social-icons a {
+      color: var(--cream);
+      margin-right: 16px;
+      font-size: 1.4rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .nav-menu, .nav-right .call-link { display: none; }
+      .hamburger { display: block; }
+      .dayuse-grid, .advantages-grid, .meeting-grid, .testimonial-grid, .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero h1 { font-size: 2.8rem; }
+    }
+
+    @media (max-width: 576px) {
+      .dayuse-grid, .advantages-grid, .meeting-grid, .testimonial-grid, .footer-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2rem; }
+      .search-card { flex-direction: column; align-items: stretch; }
+      .check-btn { width: 100%; }
+    }
+
+    .text-center { text-align: center; }
+    .mb-4 { margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="#home" class="logo-area">
+      <div class="logo-icon">L</div>
+      <div>
+        <div class="logo-text">LIBERTEL</div>
+        <div class="logo-tagline">HÔTELS PARIS</div>
+      </div>
+    </a>
+    
+    <ul class="nav-menu">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#hotels">Our Hotels</a></li>
+      <li><a href="#dayuse">Day Use</a></li>
+      <li><a href="#meetings">Meeting Rooms</a></li>
+      <li><a href="#offers">Offers</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="tel:+33143376080" class="call-link"><i class="fas fa-phone-alt"></i> +33 1 43 37 60 80</a>
+      <button class="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu">
+  <button class="close-btn"><i class="fas fa-times"></i></button>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#hotels">Our Hotels</a></li>
+    <li><a href="#dayuse">Day Use</a></li>
+    <li><a href="#meetings">Meeting Rooms</a></li>
+    <li><a href="#offers">Offers</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div>
+
+<!-- ==================== HERO SECTION ==================== -->
+<section id="home" class="hero">
+  <div class="container">
+    <div data-aos="fade-up">
+      <h1>Libertel Hotels Paris<br><span>3 stars in the heart of the capital</span></h1>
+      <p class="hero-sub">5 ideally located hotels near major train stations and attractions. Best price guaranteed when you book directly.</p>
+      
+      <div class="search-card">
+        <div class="date-box">
+          <label><i class="far fa-calendar-alt"></i> Check-in</label>
+          <div class="date-display" id="heroCheckin" onclick="document.getElementById('heroCheckinInput').showPicker()">
+            <input type="date" id="heroCheckinInput" style="position:absolute;opacity:0;width:100%;height:100%;cursor:pointer;">
+            <span id="heroCheckinText">—</span>
+          </div>
+        </div>
+        <div class="date-box">
+          <label><i class="far fa-calendar-alt"></i> Check-out</label>
+          <div class="date-display" id="heroCheckout" onclick="document.getElementById('heroCheckoutInput').showPicker()">
+            <input type="date" id="heroCheckoutInput" style="position:absolute;opacity:0;width:100%;height:100%;cursor:pointer;">
+            <span id="heroCheckoutText">—</span>
+          </div>
+        </div>
+        <div class="guest-selector">
+          <i class="fas fa-user"></i>
+          <select id="heroGuests">
+            <option value="1">1 adult</option>
+            <option value="2" selected>2 adults</option>
+            <option value="3">3 adults</option>
+            <option value="4">4 adults</option>
+          </select>
+        </div>
+        <button class="check-btn" id="heroCheckBtn"><i class="fas fa-search"></i> Check Availability</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== OUR HOTELS ==================== -->
+<section id="hotels">
+  <div class="container">
+    <h2 class="section-title" data-aos="fade-up">Our 3-Star Hotels in Paris</h2>
+    <div class="title-underline"></div>
+    
+    <div class="hotels-grid" id="hotelsGrid">
+      <!-- Hotels will be loaded dynamically via JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DAY USE (DAYTIME BOOKING) ==================== -->
+<section id="dayuse" class="bg-cream">
+  <div class="container">
+    <h2 class="section-title" data-aos="fade-up">Day Use — Rent a room during the day</h2>
+    <div class="title-underline"></div>
+    <p class="text-center mb-4">Between 7am and 11pm with 4 time slots adapted to your activities. Free unlimited WiFi.</p>
+    
+    <div class="dayuse-grid">
+      <div class="dayuse-card" data-aos="fade-up">
+        <h4>Morning</h4>
+        <div class="dayuse-time">7:00 – 12:00</div>
+        <div class="dayuse-price">€49</div>
+        <button class="book-now-btn" data-dayuse="morning">Book Morning</button>
+      </div>
+      <div class="dayuse-card" data-aos="fade-up" data-aos-delay="50">
+        <h4>Day</h4>
+        <div class="dayuse-time">11:00 – 16:00</div>
+        <div class="dayuse-price">€59</div>
+        <button class="book-now-btn" data-dayuse="day">Book Day</button>
+      </div>
+      <div class="dayuse-card" data-aos="fade-up" data-aos-delay="100">
+        <h4>Full Day</h4>
+        <div class="dayuse-time">10:00 – 20:00</div>
+        <div class="dayuse-price">€79</div>
+        <button class="book-now-btn" data-dayuse="full_day">Book Full Day</button>
+      </div>
+      <div class="dayuse-card" data-aos="fade-up" data-aos-delay="150">
+        <h4>Evening</h4>
+        <div class="dayuse-time">17:00 – 23:00</div>
+        <div class="dayuse-price">€49</div>
+        <button class="book-now-btn" data-dayuse="evening">Book Evening</button>
+      </div>
+    </div>
+
+    <!-- Advantages -->
+    <div class="advantages-grid">
+      <div class="advantage-card"><i class="fas fa-tag"></i><h4>Best Price Guaranteed</h4><p>Direct booking only</p></div>
+      <div class="advantage-card"><i class="fas fa-calendar-times"></i><h4>100% Flexible</h4><p>Free cancellation</p></div>
+      <div class="advantage-card"><i class="fas fa-credit-card"></i><h4>No Prepayment</h4><p>Pay at arrival</p></div>
+      <div class="advantage-card"><i class="fas fa-lock"></i><h4>Confidential</h4><p>Secure booking</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MEETING ROOMS ==================== -->
+<section id="meetings">
+  <div class="container">
+    <h2 class="section-title" data-aos="fade-up">Meeting Rooms</h2>
+    <div class="title-underline"></div>
+    <p class="text-center mb-4">3 equipped and air-conditioned meeting rooms at Libertel Gare de l'Est Français. Easy access (metro lines 4,5,7; RER B,D,E).</p>
+    
+    <div class="meeting-grid">
+      <div class="meeting-card" data-aos="fade-up">
+        <div class="content">
+          <h3>Colmar</h3>
+          <p><strong>6 persons</strong> · 11m²</p>
+          <div class="meeting-features"><span class="feature-tag">Air conditioning</span></div>
+          <div class="price-from">€240 <span>/day incl. VAT</span></div>
+          <button class="book-now-btn" data-meeting="Colmar">Request Quote</button>
+        </div>
+      </div>
+      <div class="meeting-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="content">
+          <h3>Mulhouse</h3>
+          <p><strong>6 persons</strong> · 15m²</p>
+          <div class="meeting-features"><span class="feature-tag">Air conditioning</span></div>
+          <div class="price-from">€390 <span>/day incl. VAT</span></div>
+          <button class="book-now-btn" data-meeting="Mulhouse">Request Quote</button>
+        </div>
+      </div>
+      <div class="meeting-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="content">
+          <h3>Strasbourg</h3>
+          <p><strong>12 persons</strong> · 35m²</p>
+          <div class="meeting-features"><span class="feature-tag">Daylight</span><span class="feature-tag">Air conditioning</span></div>
+          <div class="price-from">€540 <span>/day incl. VAT</span></div>
+          <button class="book-now-btn" data-meeting="Strasbourg">Request Quote</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SPECIAL OFFERS ==================== -->
+<section id="offers" class="bg-cream">
+  <div class="container">
+    <h2 class="section-title" data-aos="fade-up">Exclusive Offers</h2>
+    <div class="title-underline"></div>
+    <div class="advantages-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="advantage-card"><i class="fas fa-calendar-week"></i><h4>Early Booking</h4><p>10% discount</p><small>When booking in advance</small></div>
+      <div class="advantage-card"><i class="fas fa-bed"></i><h4>2+ Nights</h4><p>10% + free breakfast</p><small>For stays of 2 nights or more</small></div>
+      <div class="advantage-card"><i class="fas fa-stopwatch"></i><h4>Last Minute</h4><p>5% discount</p><small>Minimum 5% off</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TESTIMONIALS ==================== -->
+<section>
+  <div class="container">
+    <div class="testimonial-grid">
+      <div class="testimonial" data-aos="fade-up"><i class="fas fa-quote-left fa-2x" style="color: var(--gold);"></i><p style="margin-top: 16px;">"Perfect location opposite Gare d'Austerlitz. Clean, quiet room with a view of the Jardin des Plantes."</p><strong>— Sophie M.</strong></div>
+      <div class="testimonial" data-aos="fade-up" data-aos-delay="100"><i class="fas fa-quote-left fa-2x" style="color: var(--gold);"></i><p style="margin-top: 16px;">"The day use option was perfect for my layover. Highly recommend."</p><strong>— David L.</strong></div>
+      <div class="testimonial" data-aos="fade-up" data-aos-delay="200"><i class="fas fa-quote-left fa-2x" style="color: var(--gold);"></i><p style="margin-top: 16px;">"Excellent value for money. Very friendly staff."</p><strong>— Maria G.</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER / CONTACT ==================== -->
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div><h3 style="color: white;">Libertel Hotels Paris</h3><p>5 ideally located 3-star hotels in Paris. Best price guaranteed.</p><div class="social-icons"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a></div></div>
+      <div><h4>Our Hotels</h4><ul class="footer-links" id="footerHotelsList"></ul></div>
+      <div><h4>Legal</h4><ul class="footer-links"><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms & Conditions</a></li><li><a href="#">Cookie Policy</a></li><li><a href="#">Legal Notice</a></li></ul></div>
+      <div><h4>Central Contact</h4><p><i class="fas fa-phone"></i> +33 1 43 37 60 80</p><p><i class="fas fa-envelope"></i> contact@libertel.com</p><p><i class="fas fa-map-marker-alt"></i> 12, boulevard de l'Hôpital, 75005 Paris</p></div>
+    </div>
+    <div style="text-align:center; margin-top:50px; padding-top:25px; border-top:1px solid rgba(255,255,255,0.1);">© 2026 Libertel Hotels Paris. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  // Initialize AOS
+  AOS.init({ duration: 800, once: true });
+
+  // Hotel Data
+  const hotels = [
+    { slug: 'austerlitz-jardin-des-plantes', name: 'Libertel Austerlitz Jardin des Plantes', address: '12, boulevard de l\'Hôpital - 75005 Paris', price: 118, roomView: '505', imageKey: 'hotel_austerlitz' },
+    { slug: 'canal-saint-martin', name: 'Libertel Canal Saint-Martin', address: '5, avenue Secrétan - 75019 Paris', price: 86, roomView: '171', imageKey: 'hotel_canal' },
+    { slug: 'gare-de-lest-francais', name: 'Libertel Gare de l\'Est Français', address: '13, rue du 8 Mai 1945 - 75010 Paris', price: 102, roomView: '308', imageKey: 'hotel_est' },
+    { slug: 'gare-du-nord-suede', name: 'Libertel Gare du Nord Suède', address: '106, boulevard de Magenta - 75010 Paris', price: 84, roomView: '703', imageKey: 'hotel_nord' },
+    { slug: 'montmartre-opera', name: 'Libertel Montmartre Opéra', address: '32, rue Duperré - 75009 Paris', price: 110, roomView: '502', imageKey: 'hotel_montmartre' }
+  ];
+
+  function renderHotels() {
+    const grid = document.getElementById('hotelsGrid');
+    if (!grid) return;
+    grid.innerHTML = hotels.map(hotel => `
+      <div class="hotel-card" data-aos="fade-up">
+        <div class="hotel-img" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.3)), url('images/${hotel.imageKey}.jpg'); background-size: cover;">
+          <div class="room-view-badge">View from room ${hotel.roomView}</div>
+        </div>
+        <div class="hotel-details">
+          <h3>${hotel.name}</h3>
+          <div class="hotel-address"><i class="fas fa-map-marker-alt" style="color: var(--gold);"></i> ${hotel.address}</div>
+          <div class="price-from">From €${hotel.price} <span>/ night</span></div>
+          <button class="book-now-btn" data-hotel="${hotel.slug}">Book This Hotel →</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Navigation & Mobile Menu
+  function initNavigation() {
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+    const hamburger = document.querySelector('.hamburger');
+    const mobileMenu = document.querySelector('.mobile-menu');
+    const closeBtn = document.querySelector('.close-btn');
+    hamburger?.addEventListener('click', () => mobileMenu.classList.add('active'));
+    closeBtn?.addEventListener('click', () => mobileMenu.classList.remove('active'));
+    document.querySelectorAll('.mobile-menu a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.remove('active')));
+  }
+
+  // Date picker initialization  function initDates() {
+    const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+    const dayAfter = new Date(); dayAfter.setDate(dayAfter.getDate() + 2);
+    const formatDate = (d) => d.toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
+    
+    const checkinInput = document.getElementById('heroCheckinInput');
+    const checkoutInput = document.getElementById('heroCheckoutInput');
+    const checkinText = document.getElementById('heroCheckinText');
+    const checkoutText = document.getElementById('heroCheckoutText');
+    
+    if (checkinInput) {
+      checkinInput.value = tomorrow.toISOString().split('T')[0];
+      checkinInput.min = new Date().toISOString().split('T')[0];
+      checkoutInput.value = dayAfter.toISOString().split('T')[0];
+      checkoutInput.min = dayAfter.toISOString().split('T')[0];
+      checkinText.textContent = formatDate(tomorrow);
+      checkoutText.textContent = formatDate(dayAfter);
+      
+      checkinInput.addEventListener('change', function() {
+        checkinText.textContent = formatDate(new Date(this.value));
+        const minCheckout = new Date(this.value); minCheckout.setDate(minCheckout.getDate() + 1);
+        checkoutInput.min = minCheckout.toISOString().split('T')[0];
+        if (new Date(checkoutInput.value) <= new Date(this.value)) {
+          checkoutInput.value = minCheckout.toISOString().split('T')[0];
+          checkoutText.textContent = formatDate(minCheckout);
+        }
+      });
+      checkoutInput.addEventListener('change', function() {
+        checkoutText.textContent = formatDate(new Date(this.value));
+      });
+    }
+  }
+
+  // Booking buttons
+  function initBookingButtons() {
+    // Hotel book buttons (delegation)
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('book-now-btn') && e.target.dataset.hotel) {
+        alert(`Booking flow for ${e.target.dataset.hotel} would open here. In production, this would open your booking form with hotel pre-selected.`);
+      }
+      if (e.target.classList.contains('book-now-btn') && e.target.dataset.dayuse) {
+        alert(`Day use booking (${e.target.dataset.dayuse}) - in production this would open the booking form.`);
+      }
+      if (e.target.classList.contains('book-now-btn') && e.target.dataset.meeting) {
+        alert(`Meeting room inquiry for ${e.target.dataset.meeting} - in production this would open a contact form.`);
+      }
+    });
+    
+    const heroBtn = document.getElementById('heroCheckBtn');
+    if (heroBtn) {
+      heroBtn.addEventListener('click', () => {
+        const guests = document.getElementById('heroGuests')?.value || 2;
+        const checkin = document.getElementById('heroCheckinText')?.textContent || '';
+        const checkout = document.getElementById('heroCheckoutText')?.textContent || '';
+        alert(`Availability check:\nCheck-in: ${checkin}\nCheck-out: ${checkout}\nGuests: ${guests}\n\nIn production, this would search available rooms.`);
+      });
+    }
+  }
+
+  // Footer hotels list
+  function renderFooterHotels() {
+    const footerList = document.getElementById('footerHotelsList');
+    if (footerList) {
+      footerList.innerHTML = hotels.map(h => `<li><a href="#hotels" data-hotel="${h.slug}">${h.name.replace('Libertel ', '')}</a></li>`).join('');
+    }
+  }
+
+  // Initialize everything
+  function init() {
+    renderHotels();
+    renderFooterHotels();
+    initNavigation();
+    initDates();
+    initBookingButtons();
+  }
+  
+  init();
+</script>
+</body>
+</html>
